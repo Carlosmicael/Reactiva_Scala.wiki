@@ -197,6 +197,177 @@ _Spring WebFlux es un módulo de Spring Framework que proporciona soporte para p
 ### 3. RxJS (JavaScript):=>
 _RxJS es una biblioteca para programación reactiva en JavaScript. Implementa el patrón Observable y proporciona operadores para manejar flujos de datos asincrónicos._
 
+## EJEMPLO EN SCALA
+
+Akka (Scala/Java):
+Akka es un toolkit y framework para construir sistemas concurrentes y distribuidos basados en el modelo de actores. Proporciona abstracciones para gestionar concurrencia, distribución y tolerancia a fallos.
+***
+
+
+```scala
+ import akka.actor.{Actor, ActorSystem, Props}
+
+class MyActor extends Actor {
+  def receive: Receive = {
+    case "Hola" =>
+      println("¡Hola desde MyActor!")
+    case "Adiós" =>
+      println("Adiós desde MyActor")
+      context.stop(self)
+  }
+}
+
+val system = ActorSystem("EjemploSystem")
+val myActor = system.actorOf(Props[MyActor], "MiActor")
+myActor ! "Hola"
+myActor ! "Adiós"
+system.terminate()
+
+```
+
+## EXPLICACION DEL CODIGO:
+
+* Definición del Actor:=>Aquí se define la clase MyActor que extiende la clase Actor. En Akka, un actor es una unidad de computación concurrente que se comunica a través de mensajes.
+
+```scala
+ class MyActor extends Actor {
+```
+
+* Método receive:=>Este método define el comportamiento del actor. Utiliza el patrón match para manejar diferentes mensajes que el actor puede recibir. En este caso, responde de manera diferente a los mensajes "Hola" y "Adiós". Cuando recibe "Hola", imprime un saludo; cuando recibe "Adiós", imprime una despedida y detiene el actor usando context.stop(self).
+
+```scala
+ def receive: Receive = {
+  case "Hola" =>
+    println("¡Hola desde MyActor!")
+  case "Adiós" =>
+    println("Adiós desde MyActor")
+    context.stop(self)
+}
+```
+* Creación del Actor System y del Actor:=>Se crea un ActorSystem llamado "EjemploSystem". El ActorSystem es el contenedor para todos los actores en una aplicación Akka. Luego, se crea una instancia del actor MyActor utilizando system.actorOf(Props[MyActor], "MiActor").
+
+```scala
+ val system = ActorSystem("EjemploSystem")
+ val myActor = system.actorOf(Props[MyActor], "MiActor")
+```
+
+* Envío de Mensajes al Actor:=>Se envían mensajes al actor usando el operador ! (también conocido como "tell"). En este caso, se envían los mensajes "Hola" y "Adiós" al actor MyActor.
+
+```scala
+ myActor ! "Hola"
+ myActor ! "Adiós"
+```
+* Terminación del Actor System:=>Finalmente, se llama a system.terminate() para cerrar y terminar el ActorSystem después de que los mensajes hayan sido procesados.
+
+```scala
+ system.terminate()
+```
+
+## EJEMPLO EN JAVA
+
+Spring WebFlux (Java):
+Spring WebFlux es un módulo de Spring Framework que proporciona soporte para programación reactiva en aplicaciones web. Utiliza el modelo de programación reactiva basado en el estándar Reactor.
+***
+
+```Java
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+import reactor.core.publisher.Mono;
+
+@RestController
+public class ReactiveController {
+    @GetMapping("/saludo")
+    public Mono<String> saludar() {
+        return Mono.just("¡Hola desde Spring WebFlux!");
+    }
+}
+```
+
+## EXPLICACION DEL CODIGO:
+
+* Declaración del Controlador:=>Se declara la clase ReactiveController como un controlador Spring gestionado. La anotación @RestController indica que cada método en esta clase es renderizado directamente al cuerpo de la respuesta HTTP, en lugar de devolver una vista.
+
+```Java
+  @RestController
+public class ReactiveController {
+```
+
+* Método saludar:=>Este método es un controlador para manejar las solicitudes HTTP GET en la ruta "/saludo". La anotación @GetMapping indica que este método responderá a las solicitudes HTTP GET en la ruta especificada.
+* El tipo de retorno Mono<String> indica que este método produce un resultado de tipo Mono que contiene un String. En Spring WebFlux, Mono es una clase que representa un resultado asincrónico único o vacío.
+* Dentro del método, se crea un Mono utilizando Mono.just("¡Hola desde Spring WebFlux!"), que representa la respuesta que se enviará cuando el método sea invocado.
+
+```Java
+ @GetMapping("/saludo")
+public Mono<String> saludar() {
+    return Mono.just("Saludos desde Spring WebFlux!");
+}
+```
+
+* Uso del Controlador Reactivo:=>Cuando una solicitud GET se realiza en "/saludo", este controlador reacciona devolviendo un Mono que contiene el mensaje "¡Hola desde Spring WebFlux!".
+
+## EJEMPLO EN JAVASCRIPT
+
+RxJS (JavaScript):
+RxJS es una biblioteca para programación reactiva en JavaScript. Implementa el patrón Observable y proporciona operadores para manejar flujos de datos asincrónicos.
+***
+
+```javascript
+import { fromEvent } from 'rxjs';
+import { map } from 'rxjs/operators';
+
+const button = document.getElementById('myButton');
+
+const clicks = fromEvent(button, 'click');
+const positions = clicks.pipe(map(event => event.clientX));
+
+positions.subscribe(x => console.log(x));
+```
+
+## EXPLICACION DEL CODIGO:
+
+* Importación de RxJS:=>Aquí se importan las funciones fromEvent y map de la biblioteca RxJS. fromEvent se utiliza para convertir eventos DOM en un observable, y map se utiliza para transformar los eventos.
+
+```javascript
+ import { fromEvent } from 'rxjs';
+ import { map } from 'rxjs/operators';
+```
+
+* Obtención del Elemento del Botón:=>Se obtiene una referencia al elemento del botón con el id 'myButton'.
+```javascript
+ const clicks = fromEvent(button, 'click');
+```
+
+* Creación del Observable de Eventos:=>Se utiliza fromEvent para convertir los eventos de clic del botón en un observable llamado clicks.
+
+```javascript
+ const clicks = fromEvent(button, 'click');
+```
+
+
+* Transformación de Eventos con map:=>Se utiliza el operador pipe para encadenar operadores en el observable clicks. El operador map se aplica para transformar cada evento de clic en el valor de la propiedad clientX del evento.
+
+```javascript
+ const positions = clicks.pipe(map(event => event.clientX));
+```
+
+* Suscripción al Observable Resultante:=>Se utiliza el método subscribe para suscribirse al observable positions. Cuando se produce un evento de clic, el valor transformado (posición X del clic) se imprime en la consola.
+
+```javascript
+ positions.subscribe(x => console.log(x));
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
