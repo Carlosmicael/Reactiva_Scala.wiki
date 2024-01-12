@@ -265,6 +265,8 @@ system.terminate()
 
 ## EJEMPLO EN JAVA
 
+![javaaaa](https://github.com/Carlosmicael/Reactiva_Scala/assets/116389799/ab0fb2fe-d5c7-4480-b07c-1f66e6946721)
+
 Spring WebFlux (Java):
 Spring WebFlux es un módulo de Spring Framework que proporciona soporte para programación reactiva en aplicaciones web. Utiliza el modelo de programación reactiva basado en el estándar Reactor.
 ***
@@ -306,6 +308,8 @@ public Mono<String> saludar() {
 * Uso del Controlador Reactivo:=>Cuando una solicitud GET se realiza en "/saludo", este controlador reacciona devolviendo un Mono que contiene el mensaje "¡Hola desde Spring WebFlux!".
 
 ## EJEMPLO EN JAVASCRIPT
+
+![script](https://github.com/Carlosmicael/Reactiva_Scala/assets/116389799/7ec540a5-81e2-4e31-9f30-54df5e4bec62)
 
 RxJS (JavaScript):
 RxJS es una biblioteca para programación reactiva en JavaScript. Implementa el patrón Observable y proporciona operadores para manejar flujos de datos asincrónicos.
@@ -355,6 +359,85 @@ positions.subscribe(x => console.log(x));
 ```javascript
  positions.subscribe(x => console.log(x));
 ```
+
+
+![venado](https://github.com/Carlosmicael/Reactiva_Scala/assets/116389799/6685bc65-b23d-464b-8b7f-029df6389d1e)
+
+
+## OPERADORES:
+
+Los operadores son funciones que se aplican a flujos de datos asincrónicos (observables) para realizar transformaciones, filtrados, combinaciones o cualquier otra manipulación de los eventos que fluyen a través de esos observables. Los operadores son una parte fundamental de las bibliotecas y frameworks reactivos, y permiten construir flujos de datos de manera declarativa y componer operaciones de manera más eficiente.
+***
+
+* **Tipos de Operadores:**=>Hay dos tipos principales de operadores en programación reactiva **[operadores de creación]** y **[operadores de transformación]**
+***
+
+> **1. Operadores de Creación:** Estos operadores son responsables de crear observables y generar eventos. Algunos ejemplos comunes incluyen=>
+
+* **from:**  Crea un observable a partir de un array, iterable, promesa u otro objeto que sea "observable".
+
+* **of:** Emite una secuencia de valores específicos como eventos.
+
+* **interval:** Emite secuencialmente números a intervalos de tiempo regulares.
+
+> **2. Operadores de Transformación:** Estos operadores permiten transformar, filtrar o combinar los eventos emitidos por un observable. Algunos ejemplos comunes incluyen:=>
+
+* **map:** Transforma cada elemento del observable aplicando una función.
+
+* **filter:** Filtra los elementos del observable basándose en una condición.
+
+* **merge:** Combina varios observables en uno solo, emitiendo eventos de todos ellos.
+***
+
+* Adicional:=>Los operadores se encadenan en una "tubería" utilizando el método pipe en muchos **[frameworks]** y bibliotecas reactivas. Esta tubería permite componer operadores de manera limpia y legible.
+
+## EJEMPLO DE CODIGO EN SCALA UTILIZANDO LOS DOS OPERADORES:
+
+```Scala
+ import akka.actor.{Actor, ActorSystem, Props}
+import akka.stream.scaladsl.{Source, Sink}
+import akka.stream.ActorMaterializer
+case class Position(x: Int, y: Int)
+class ClickEventActor extends Actor {
+  override def receive: Receive = {
+    case "click" =>
+      sender() ! Position(util.Random.nextInt(200), util.Random.nextInt(200))
+  }
+}
+
+object ReactiveExample extends App {
+  implicit val system: ActorSystem = ActorSystem("ReactiveExample")
+  implicit val materializer: ActorMaterializer = ActorMaterializer()
+  val clickEventActor = system.actorOf(Props[ClickEventActor], "ClickEventActor")
+  val clicksSource = Source.repeat("click").mapAsync(1)(_ => (clickEventActor ? "click").mapTo[Position])
+  val positionsSink = Sink.foreach[Position](position => println(position))
+  clicksSource.to(positionsSink).run()
+  Thread.sleep(2000)
+  system.terminate()
+}
+```
+* Operador de Creación:=>En este caso, Source.repeat("click") crea un flujo de eventos que repite la cadena "click". Luego, mapAsync se utiliza para transformar cada elemento del flujo (la cadena "click") en una llamada asincrónica al actor ClickEventActor, que responde con una posición.
+
+```javascript
+ val clicksSource = Source.repeat("click").mapAsync(1)(_ => (clickEventActor ? "click").mapTo[Position])
+```
+
+* Operador de Transformación:=>En este caso, Sink.foreach[Position] es un operador de transformación que especifica cómo manejar cada elemento del flujo de salida. En este ejemplo, simplemente imprime cada posición en la consola.
+
+```javascript
+ val positionsSink = Sink.foreach[Position](position => println(position))
+```
+
+
+
+
+
+
+
+
+          
+   
+
 
 
 
