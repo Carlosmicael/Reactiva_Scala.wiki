@@ -428,6 +428,14 @@ object ReactiveExample extends App {
  val positionsSink = Sink.foreach[Position](position => println(position))
 ```
 
+## VENTAJAS/DESVENTAJAS
+***
+![971b5d37939d2dc3188709766c287476-0](https://github.com/Carlosmicael/Reactiva_Scala/assets/116389799/4ed7f1cc-e077-4e51-84df-a0743b83be2a)
+
+![971b5d37939d2dc3188709766c287476-1](https://github.com/Carlosmicael/Reactiva_Scala/assets/116389799/a411b401-f093-4515-b86e-7c25151e26e4)
+
+## BIBLIOGRAFIA
+***
 
 
 
