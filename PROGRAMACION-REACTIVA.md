@@ -430,10 +430,8 @@ object ReactiveExample extends App {
 
 ## VENTAJAS/DESVENTAJAS
 ***
-![971b5d37939d2dc3188709766c287476-0](https://github.com/Carlosmicael/Reactiva_Scala/assets/116389799/4ed7f1cc-e077-4e51-84df-a0743b83be2a)
-
-![971b5d37939d2dc3188709766c287476-1](https://github.com/Carlosmicael/Reactiva_Scala/assets/116389799/a411b401-f093-4515-b86e-7c25151e26e4)
-
+![971b5d37939d2dc3188709766c287476-0](https://github.com/Carlosmicael/Reactiva_Scala/assets/116389799/4105903c-7835-4a58-94f8-d504ece43996)
+![971b5d37939d2dc3188709766c287476-1](https://github.com/Carlosmicael/Reactiva_Scala/assets/116389799/238f7a4a-6b73-4612-8ad8-72d2221bf066)
 ## BIBLIOGRAFIA
 ***
 
